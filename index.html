@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kotoba N5 — Vocab, Grammar & SRS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#f6f4ef;--surface:#ffffff;--surface-2:#efece4;--ink:#1b1a17;--muted:#666258;
+--border:#ddd8cc;--border-strong:#c8c2b4;
+--accent:#c93b2b;--accent-soft:#f9e6e3;
+--green:#256f4b;--green-soft:#e3f1ea;
+--amber:#a8640c;--amber-soft:#fbf0dc;
+--blue:#234e70;--blue-soft:#e5eef5;
+--font-ui:'Plus Jakarta Sans',sans-serif;
+--font-jp:'Noto Serif JP',serif;
+--font-mono:'IBM Plex Mono',monospace;
+--radius:8px;--radius-lg:12px;
+--shadow:0 1px 3px rgba(27,26,23,0.06),0 1px 2px rgba(27,26,23,0.04);
+--shadow-md:0 4px 12px rgba(27,26,23,0.08),0 1px 3px rgba(27,26,23,0.06);
+}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{font-family:var(--font-ui);background:var(--bg);color:var(--ink);line-height:1.6;min-height:100vh;padding-bottom:80px}
+h1,h2,h3,h4{line-height:1.3}
+.jp{font-family:var(--font-jp)}
+.mono{font-family:var(--font-mono)}
+
+/* Header */
+.header{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;gap:12px}
+.logo{width:34px;height:34px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-jp);font-size:18px;font-weight:700;border-radius:4px;flex-shrink:0}
+.header-text{flex:1;min-width:0}
+.header-title{font-size:1.05rem;font-weight:700;color:var(--ink)}
+.header-sub{font-size:0.72rem;color:var(--muted);letter-spacing:0.02em}
+.header-hint{font-size:0.68rem;color:var(--muted);font-family:var(--font-mono);background:var(--surface-2);padding:3px 8px;border-radius:4px;white-space:nowrap}
+@media(max-width:760px){.header-hint{display:none}}
+
+/* Main */
+.main{max-width:960px;margin:0 auto;padding:20px 16px}
+
+/* Cards */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow)}
+.card-sm{padding:14px}
+
+/* Stats Grid */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+@media(max-width:760px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;text-align:center}
+.stat-value{font-family:var(--font-mono);font-size:1.4rem;font-weight:600;color:var(--ink)}
+.stat-label{font-size:0.72rem;color:var(--muted);margin-top:2px}
+
+/* SRS Banner */
+.srs-banner{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:20px}
+.srs-banner h3{font-size:0.95rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.srs-pill{display:inline-flex;align-items:center;background:var(--accent-soft);color:var(--accent);font-size:0.75rem;font-weight:600;padding:3px 10px;border-radius:20px;font-family:var(--font-mono)}
+.srs-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.srs-chip{font-size:0.7rem;padding:3px 8px;border-radius:4px;font-family:var(--font-mono)}
+.srs-chip.due{background:var(--accent-soft);color:var(--accent)}
+.srs-chip.new{background:var(--blue-soft);color:var(--blue)}
+.srs-chip.scheduled{background:var(--amber-soft);color:var(--amber)}
+.srs-chip.mastered{background:var(--green-soft);color:var(--green)}
+.srs-explain{font-size:0.75rem;color:var(--muted);margin-bottom:12px}
+
+/* Chapter Grid */
+.ch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:760px){.ch-grid{grid-template-columns:1fr}}
+.ch-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;box-shadow:var(--shadow);transition:border-color 0.2s}
+.ch-card:hover{border-color:var(--border-strong)}
+.ch-code{font-family:var(--font-mono);font-size:0.68rem;color:var(--muted);font-weight:600;letter-spacing:0.05em;text-transform:uppercase}
+.ch-title{font-size:1rem;font-weight:700;margin:4px 0 6px}
+.ch-desc{font-size:0.78rem;color:var(--muted);margin-bottom:10px}
+.ch-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.badge{font-size:0.65rem;padding:2px 7px;border-radius:3px;font-weight:600}
+.badge-done{background:var(--green-soft);color:var(--green)}
+.badge-due{background:var(--accent-soft);color:var(--accent)}
+.badge-hard{background:var(--amber-soft);color:var(--amber)}
+.badge-count{background:var(--surface-2);color:var(--muted)}
+.progress-bar{height:4px;background:var(--surface-2);border-radius:2px;margin-bottom:10px;overflow:hidden}
+.progress-fill{height:100%;background:var(--green);border-radius:2px;transition:width 0.3s}
+.ch-blitz{font-size:0.7rem;color:var(--muted);font-family:var(--font-mono);margin-bottom:10px}
+.ch-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:7px 14px;border-radius:6px;font-size:0.78rem;font-weight:600;border:1px solid transparent;cursor:pointer;white-space:nowrap;touch-action:manipulation;font-family:var(--font-ui);transition:all 0.15s}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{background:#b53526;border-color:#a02f22}
+.btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--border-strong)}
+.btn-secondary:hover{background:var(--surface-2)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:#1e5e3f}
+.btn-ghost{background:transparent;color:var(--muted);border-color:var(--border)}
+.btn-ghost:hover{background:var(--surface-2)}
+.btn-sm{padding:5px 10px;font-size:0.72rem}
+.btn-block{width:100%}
+
+/* Tabs */
+.tabs{display:flex;gap:2px;border-bottom:2px solid var(--border);margin-bottom:16px;overflow-x:auto}
+.tab{padding:10px 16px;font-size:0.8rem;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap;touch-action:manipulation;background:none;border-top:none;border-left:none;border-right:none;font-family:var(--font-ui)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* Vocab Cards */
+.vocab-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
+.vocab-counter{font-size:0.78rem;color:var(--muted);margin-bottom:12px;font-family:var(--font-mono)}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+@media(max-width:760px){.vocab-grid{grid-template-columns:1fr}}
+.vocab-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;cursor:pointer;transition:all 0.15s;border-left:3px solid transparent}
+.vocab-card:hover{border-color:var(--border-strong)}
+.vocab-card.viewed{border-left-color:var(--green)}
+.vocab-kanji{font-family:var(--font-jp);font-size:1.3rem;font-weight:700}
+.vocab-kana{font-family:var(--font-jp);font-size:0.85rem;color:var(--muted);margin-top:2px}
+.vocab-arti{font-size:0.82rem;margin-top:6px;font-weight:500}
+.vocab-note{font-size:0.72rem;color:var(--muted);margin-top:4px;font-style:italic}
+.vocab-badges{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+
+/* Quiz */
+.quiz-container{max-width:600px;margin:0 auto}
+.quiz-progress{font-size:0.75rem;color:var(--muted);font-family:var(--font-mono);margin-bottom:8px}
+.quiz-question{font-size:1.1rem;font-weight:600;margin-bottom:6px}
+.quiz-prompt{font-family:var(--font-jp);font-size:1.8rem;font-weight:700;margin:16px 0;text-align:center;padding:20px;background:var(--surface-2);border-radius:var(--radius)}
+.quiz-prompt.meaning{font-family:var(--font-ui);font-size:1.2rem}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+@media(max-width:760px){.quiz-options{grid-template-columns:1fr}}
+.quiz-opt{padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius);font-size:0.85rem;cursor:pointer;background:var(--surface);text-align:left;font-family:var(--font-ui);transition:all 0.15s;touch-action:manipulation;display:flex;align-items:center;gap:8px}
+.quiz-opt:hover{border-color:var(--border-strong);background:var(--surface-2)}
+.quiz-opt .opt-num{font-family:var(--font-mono);font-size:0.7rem;color:var(--muted);min-width:18px}
+.quiz-opt.correct{border-color:var(--green);background:var(--green-soft)}
+.quiz-opt.wrong{border-color:var(--accent);background:var(--accent-soft)}
+.quiz-opt.disabled{pointer-events:none;opacity:0.7}
+.quiz-feedback{padding:12px;border-radius:var(--radius);margin:12px 0;font-size:0.8rem}
+.quiz-feedback.correct{background:var(--green-soft);color:var(--green);border:1px solid #b8dcc8}
+.quiz-feedback.wrong{background:var(--accent-soft);color:var(--accent);border:1px solid #f0c4c0}
+.quiz-actions{display:flex;gap:8px;margin-top:12px}
+@media(max-width:760px){.quiz-actions{flex-direction:column}.quiz-actions .btn{width:100%}}
+
+/* Quiz Result */
+.quiz-result{text-align:center;padding:30px 20px}
+.quiz-result h2{font-size:1.3rem;margin-bottom:8px}
+.quiz-result .score{font-family:var(--font-mono);font-size:2.5rem;font-weight:700;margin:12px 0}
+.quiz-result .score.pass{color:var(--green)}
+.quiz-result .score.fail{color:var(--accent)}
+.quiz-result p{color:var(--muted);font-size:0.85rem;margin-bottom:16px}
+
+/* Blitz */
+.blitz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.blitz-timer{font-family:var(--font-mono);font-size:1.4rem;font-weight:700}
+.blitz-score{font-family:var(--font-mono);font-size:1.1rem;font-weight:600}
+.blitz-streak{font-size:0.75rem;color:var(--amber);font-weight:600}
+.blitz-bar{height:6px;background:var(--surface-2);border-radius:3px;margin-bottom:16px;overflow:hidden}
+.blitz-bar-fill{height:100%;background:var(--accent);border-radius:3px;transition:width 0.3s linear}
+
+/* SRS Panel */
+.srs-panel{text-align:center;padding:20px}
+.srs-summary{display:flex;justify-content:center;gap:16px;margin:16px 0;flex-wrap:wrap}
+.srs-stat{text-align:center}
+.srs-stat-val{font-family:var(--font-mono);font-size:1.5rem;font-weight:700}
+.srs-stat-label{font-size:0.7rem;color:var(--muted)}
+
+/* Footer */
+.footer{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;z-index:100;font-size:0.72rem;color:var(--muted)}
+.footer-info{font-family:var(--font-mono)}
+.reset-area{display:flex;align-items:center;gap:6px}
+.reset-confirm{display:flex;align-items:center;gap:6px}
+
+/* Back button */
+.back-btn{display:inline-flex;align-items:center;gap:4px;font-size:0.8rem;color:var(--muted);cursor:pointer;margin-bottom:14px;padding:4px 0;touch-action:manipulation;background:none;border:none;font-family:var(--font-ui)}
+.back-btn:hover{color:var(--ink)}
+
+/* Section title */
+.section-title{font-size:1.1rem;font-weight:700;margin-bottom:4px}
+.section-sub{font-size:0.78rem;color:var(--muted);margin-bottom:16px}
+
+/* Utility */
+.hidden{display:none!important}
+.mt-8{margin-top:8px}
+.mt-12{margin-top:12px}
+.mt-16{margin-top:16px}
+.text-center{text-align:center}
+.gap-8{gap:8px}
+.flex{display:flex}
+.flex-wrap{flex-wrap:wrap}
+.items-center{align-items:center}
+</style>
+</head>
+<body>
+
+<header class="header">
+<div class="logo">語</div>
+<div class="header-text">
+<div class="header-title">Kotoba N5</div>
+<div class="header-sub">Vocab · Grammar · SRS 75 Kata</div>
+</div>
+<div class="header-hint">1-4 pilih · Enter lanjut</div>
+</header>
+
+<main class="main" id="app"></main>
+
+<footer class="footer">
+<span class="footer-info">75 kosakata · 6 bab</span>
+<div class="reset-area" id="resetArea">
+<button type="button" class="btn btn-ghost btn-sm" data-action="reset-show">Reset Progres</button>
+</div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+// ===== DATA =====
+const VOCAB = [
+// BAB 01 — Waktu, Hari, Tanggal & Musim (30)
+{id:1,ch:1,kanji:'午前',kana:'ごぜん',arti:'pagi / siang (sebelum tengah hari)',note:'Digunakan dengan ～です untuk menyatakan pagi/siang hari. Lawan: 午後.',hard:false},
+{id:2,ch:1,kanji:'午後',kana:'ごご',arti:'sore / siang (setelah tengah hari)',note:'Lawan dari 午前. Contoh: 午後3時 (jam 3 sore).',hard:false},
+{id:3,ch:1,kanji:'夜',kana:'よる',arti:'malam',note:'Bisa berdiri sendiri sebagai keterangan waktu. Partikel: に bisa dihilangkan.',hard:false},
+{id:4,ch:1,kanji:'昨夜',kana:'さくや',arti:'tadi malam',note:'Kata keterangan waktu yang tidak butuh partikel に.',hard:false},
+{id:5,ch:1,kanji:'先週',kana:'せんしゅう',arti:'minggu lalu',note:'Kata keterangan waktu, tidak pakai に. 先 = sebelumnya.',hard:false},
+{id:6,ch:1,kanji:'去年',kana:'きょねん',arti:'tahun lalu',note:'Kata keterangan waktu tanpa に. 去 = pergi/lalu.',hard:false},
+{id:7,ch:1,kanji:'一昨日',kana:'おととい',arti:'kemarin dulu (2 hari lalu)',note:'Kata keterangan waktu khusus, tidak pakai に.',hard:false},
+{id:8,ch:1,kanji:'一昨年',kana:'おととし',arti:'tahun sebelum tahun lalu',note:'Kata keterangan waktu tanpa に. Bentuk formal: 昨年 (さくねん).',hard:false},
+{id:9,ch:1,kanji:'あさって',kana:'あさって',arti:'lusa (2 hari kemudian)',note:'Kata keterangan waktu tanpa に. Huruf semua hiragana.',hard:false},
+{id:10,ch:1,kanji:'先',kana:'さき',arti:'sebelumnya / ujung / masa depan',note:'Bisa berarti "sebelum" (時間の先) atau "ujung" (物理的な先).',hard:false},
+{id:11,ch:1,kanji:'次',kana:'つぎ',arti:'berikutnya / selanjutnya',note:'Bentuk sopan: 次の～. Sering dipakai: 次は (selanjutnya).',hard:false},
+{id:12,ch:1,kanji:'初め',kana:'はじめ',arti:'awal / permulaan',note:'初めから = dari awal. 始め (baca sama) = memulai (kata benda dari verba).',hard:false},
+{id:13,ch:1,kanji:'暇',kana:'ひま',arti:'waktu luang / santai / sibuk (negatif)',note:'暇です = sedang santai. 暇な + kata benda. Lawan makna: 忙しい.',hard:false},
+{id:14,ch:1,kanji:'時々',kana:'ときどき',arti:'kadang-kadang',note:'Kata keterangan frekuensi. Ditulis dengan pengulangan kanji 時.',hard:false},
+{id:15,ch:1,kanji:'もう一度',kana:'もういちど',arti:'sekali lagi',note:'Frasa keterangan. 度 = kali (hitungan).もう = sudah/sudah.',hard:false},
+{id:16,ch:1,kanji:'後',kana:'あと',arti:'sesudah / nanti / sisanya',note:'～の後で = setelah ～. 後で = nanti/nanti saja.',hard:false},
+{id:17,ch:1,kanji:'春',kana:'はる',arti:'musim semi',note:'Salah satu dari 4 musim: 春夏秋冬. Partikel に opsional.',hard:false},
+{id:18,ch:1,kanji:'夏休み',kana:'なつやすみ',arti:'liburan musim panas',note:'Kata majemuk: 夏 (musim panas) + 休み (libur). Kata sulit karena bacaan khusus.',hard:true},
+{id:19,ch:1,kanji:'冬',kana:'ふゆ',arti:'musim dingin',note:'Salah satu dari 4 musim. Partikel に opsional untuk keterangan waktu.',hard:false},
+{id:20,ch:1,kanji:'誕生日',kana:'たんじょうび',arti:'ulang tahun',note:'Kata majemuk: 誕生 (kelahiran) + 日 (hari). お誕生日おめでとう!',hard:false},
+{id:21,ch:1,kanji:'二十歳',kana:'はたち',arti:'usia 20 tahun',note:'Bacaan khusus untuk usia 20. Penting karena usia dewasa di Jepang.',hard:false},
+{id:22,ch:1,kanji:'三日',kana:'みっか',arti:'tanggal 3 / 3 hari',note:'Bisa berarti tanggal 3 bulan ini atau durasi 3 hari. Sokuan (っ) muncul.',hard:false},
+{id:23,ch:1,kanji:'四日',kana:'よっか',arti:'tanggal 4 / 4 hari',note:'Bacaan khusus tanggal 4. Perhatikan: よ + っ + か.',hard:false},
+{id:24,ch:1,kanji:'五日',kana:'いつか',arti:'tanggal 5 / 5 hari',note:'Bacaan khusus. Hati-hati tertukar dengan 何時 (いつ = kapan).',hard:false},
+{id:25,ch:1,kanji:'六日',kana:'むいか',arti:'tanggal 6 / 6 hari',note:'Bacaan khusus tanggal 6. 六 = む + い + か.',hard:false},
+{id:26,ch:1,kanji:'七日',kana:'なのか',arti:'tanggal 7 / 7 hari',note:'Bacaan khusus tanggal 7. な + の + か.',hard:false},
+{id:27,ch:1,kanji:'八日',kana:'ようか',arti:'tanggal 8 / 8 hari',note:'Bacaan khusus tanggal 8. よう + か. Bukan "はちにち".',hard:false},
+{id:28,ch:1,kanji:'九日',kana:'ここのか',arti:'tanggal 9 / 9 hari',note:'Bacaan khusus tanggal 9. ここの + か.',hard:false},
+{id:29,ch:1,kanji:'十日',kana:'とおか',arti:'tanggal 10 / 10 hari',note:'Bacaan khusus tanggal 10. とお + か. Juga berarti "10 hari".',hard:false},
+{id:30,ch:1,kanji:'二十日',kana:'はつか',arti:'tanggal 20 / 20 hari',note:'Bacaan khusus tanggal 20. はつ + か. Juga berarti "20 hari".',hard:false},
+// BAB 02 — Angka & Satuan (6)
+{id:31,ch:2,kanji:'零',kana:'れい',arti:'nol',note:'Bisa juga dibaca ゼロ (zero). 零は数字です.',hard:false},
+{id:32,ch:2,kanji:'半分',kana:'はんぶん',arti:'setengah',note:'Kata majemuk: 半 (setengah) + 分 (bagian). 半分ください = setengah saja.',hard:false},
+{id:33,ch:2,kanji:'万',kana:'まん',arti:'sepuluh ribu (10.000)',note:'Satuan Jepang: 一万 = 10.000. 百万 = 1.000.000 (satu juta).',hard:false},
+{id:34,ch:2,kanji:'番号',kana:'ばんごう',arti:'nomor / angka',note:'Kata majemuk: 番 (giliran/nomor) + 号 (nomor). 電話番号 = nomor telepon.',hard:false},
+{id:35,ch:2,kanji:'いくつ',kana:'いくつ',arti:'berapa / berapa banyak (usia/jumlah)',note:'Kata tanya untuk jumlah atau usia.いくつありますか = ada berapa?',hard:false},
+{id:36,ch:2,kanji:'幾ら',kana:'いくら',arti:'berapa (harga)',note:'Kata tanya khusus untuk harga. いくらですか = berapa harganya?',hard:false},
+// BAB 03 — Keluarga & Kehidupan Sosial (9)
+{id:37,ch:3,kanji:'家族',kana:'かぞく',arti:'keluarga',note:'Merujuk anggota keluarga secara keseluruhan. ～の家族 = keluarga ～.',hard:false},
+{id:38,ch:3,kanji:'家庭',kana:'かてい',arti:'rumah tangga',note:'Lebih formal dari 家族. Menekankan institusi rumah tangga. 家庭事情 = urusan rumah tangga.',hard:false},
+{id:39,ch:3,kanji:'両親',kana:'りょうしん',arti:'kedua orang tua',note:'Kata majemuk: 両 (kedua) + 親 (orang tua). Formal dan sopan.',hard:false},
+{id:40,ch:3,kanji:'兄弟',kana:'きょうだい',arti:'saudara (laki-laki dan perempuan)',note:'Bisa berarti saudara kandung secara umum. 兄弟はいますか = punya saudara?',hard:false},
+{id:41,ch:3,kanji:'姉',kana:'あね',arti:'kakak perempuan (sendiri)',note:'Digunakan untuk menyebut kakak perempuan sendiri (rendah hati). Untuk orang lain pakai お姉さん.',hard:false},
+{id:42,ch:3,kanji:'お姉さん',kana:'おねえさん',arti:'kakak perempuan (orang lain/sopan)',note:'Bentuk sopan dengan prefiks お + ～さん. Untuk kakak sendiri pakai 姉.',hard:false},
+{id:43,ch:3,kanji:'弟',kana:'おとうと',arti:'adik laki-laki',note:'Merujuk adik laki-laki. 弟がいます = punya adik laki-laki.',hard:false},
+{id:44,ch:3,kanji:'妹',kana:'いもうと',arti:'adik perempuan',note:'Merujuk adik perempuan. 妹はいません = tidak punya adik perempuan.',hard:false},
+{id:45,ch:3,kanji:'結婚',kana:'けっこん',arti:'pernikahan / menikah',note:'Kata sulit. Verba: 結婚します. Sokuan (っ) pada けっ. 結婚しています = sudah menikah.',hard:true},
+// BAB 04 — Makanan & Dapur (9)
+{id:46,ch:4,kanji:'御飯',kana:'ごはん',arti:'nasi / makanan',note:'Bentuk sopan dari 飯. Bisa berarti "nasi" atau "makanan" secara umum.',hard:false},
+{id:47,ch:4,kanji:'夕飯',kana:'ゆうはん',arti:'makan malam',note:'Kata majemuk: 夕 (sore/malam) + 飯 (makanan/nasi). Sinonim: 晩ご飯.',hard:false},
+{id:48,ch:4,kanji:'お弁当',kana:'おべんとう',arti:'kotak makan (bekal)',note:'Dengan prefiks お untuk kesopanan. 弁当作り = membuat bekal.',hard:false},
+{id:49,ch:4,kanji:'野菜',kana:'やさい',arti:'sayur / sayuran',note:'Kata majemuk: 野 (ladang) + 菜 (sayur). 野菜が好きです = suka sayur.',hard:false},
+{id:50,ch:4,kanji:'お菓子',kana:'おかし',arti:'kue / camilan / permen',note:'Dengan お untuk kesopanan. Merujuk snack/manisan, bukan kue ulang tahun.',hard:false},
+{id:51,ch:4,kanji:'牛乳',kana:'ぎゅうにゅう',arti:'susu (sapi)',note:'Kata majemuk: 牛 (sapi) + 乳 (susu). Merujuk susu sapi secara spesifik.',hard:false},
+{id:52,ch:4,kanji:'砂糖',kana:'さとう',arti:'gula / gula pasir',note:'Kata majemuk: 砂 (pasir) + 糖 (gula). Juga jadi nama keluarga (佐藤 ≠ 砂糖).',hard:false},
+{id:53,ch:4,kanji:'料理',kana:'りょうり',arti:'masakan / memasak / hidangan',note:'Bisa jadi kata benda (masakan) atau suru-verb (memasak). 料理が上手 = jago masak.',hard:false},
+{id:54,ch:4,kanji:'辛い',kana:'からい',arti:'pedas',note:'I-adjektif. 辛いです = pedas. Jangan tertukar dengan 苦い (にがい = pahit).',hard:false},
+// BAB 05 — Tubuh & Kesehatan (16)
+{id:55,ch:5,kanji:'頭',kana:'あたま',arti:'kepala',note:'Bisa juga berarti "pintar" (頭がいい). ～が痛い = ～ sakit.',hard:false},
+{id:56,ch:5,kanji:'目',kana:'め',arti:'mata',note:'Bisa juga berarti "tujuan" (目印) atau "pandangan". 目が大きい = mata besar.',hard:false},
+{id:57,ch:5,kanji:'耳',kana:'みみ',arti:'telinga',note:'～耳が痛い = telinga sakit / kritik yang menohok (ungkapan).',hard:false},
+{id:58,ch:5,kanji:'鼻',kana:'はな',arti:'hidung',note:'Hati-hati: 花 (はな) = bunga, bacaan sama! Konteks menentukan arti.',hard:false},
+{id:59,ch:5,kanji:'口',kana:'くち',arti:'mulut',note:'Juga berarti "pintu masuk" (入口 = pintu masuk). 口が大きい = mulut besar.',hard:false},
+{id:60,ch:5,kanji:'歯',kana:'は',arti:'gigi',note:'Bentuk jamak implisit: 歯 = gigi-gigi. 歯医者 = dokter gigi.',hard:false},
+{id:61,ch:5,kanji:'背',kana:'せ',arti:'punggung / tinggi badan',note:'背が高い = tinggi badan. 背中 (せなか) = punggung (bagian tubuh).',hard:false},
+{id:62,ch:5,kanji:'おなか',kana:'おなか',arti:'perut',note:'Ditulis hiragana dengan お (sopan). Bentuk kasual: 腹 (はら).',hard:false},
+{id:63,ch:5,kanji:'体',kana:'からだ',arti:'tubuh / badan',note:'Merujuk seluruh tubuh. 体に気をつけて = jaga kesehatan. 体 = fisik.',hard:false},
+{id:64,ch:5,kanji:'声',kana:'こえ',arti:'suara',note:'Merujuk suara manusia. 声が大きい = suara keras. 音 = bunyi/suara umum.',hard:false},
+{id:65,ch:5,kanji:'元気',kana:'げんき',arti:'sehat / bersemangat',note:'Na-adjektif: 元気です/元気な. Pertanyaan umum: お元気ですか.',hard:false},
+{id:66,ch:5,kanji:'病気',kana:'びょうき',arti:'sakit / penyakit',note:'Na-adjektif dan kata benda. 病気です = sedang sakit. 病気の人 = orang sakit.',hard:false},
+{id:67,ch:5,kanji:'風邪',kana:'かぜ',arti:'pilek / flu',note:'Hati-hati: 風 (かぜ) = angin, bacaan sama! 風邪をひく = terkena flu.',hard:false},
+{id:68,ch:5,kanji:'薬',kana:'くすり',arti:'obat / obat-obatan',note:'Merujuk semua jenis obat. 薬を飲む = minum obat. 医者 = dokter.',hard:false},
+{id:69,ch:5,kanji:'痛い',kana:'いたい',arti:'sakit / nyeri',note:'I-adjektif. 頭が痛い = kepala sakit. ～が痛い = ～ terasa sakit.',hard:false},
+{id:70,ch:5,kanji:'疲れる',kana:'つかれる',arti:'lelah / capek',note:'Ruju-verb (verba golongan 2). 疲れました = sudah lelah. 疲れている = sedang lelah.',hard:false},
+// BAB 06 — Hewan & Verba Harian (5)
+{id:71,ch:6,kanji:'動物',kana:'どうぶつ',arti:'hewan / binatang',note:'Kata majemuk: 動 (gerak) + 物 (benda). 動物園 = kebun binatang.',hard:false},
+{id:72,ch:6,kanji:'鳴く',kana:'なく',arti:'berbunyi / berkicau (hewan)',note:'Godan-verb. Khusus untuk suara hewan. 鳥が鳴く = burung berkicau.',hard:false},
+{id:73,ch:6,kanji:'居る',kana:'いる',arti:'ada (untuk makhluk hidup)',note:'Lawan: 有る (ある) untuk benda mati. ～に猫がいます = ada kucing di ～.',hard:false},
+{id:74,ch:6,kanji:'待つ',kana:'まつ',arti:'menunggu',note:'Godan-verb. ～を待つ = menunggu ～. 待ってください = tolong tunggu.',hard:false},
+{id:75,ch:6,kanji:'終る',kana:'おわる',arti:'selesai / berakhir',note:'Godan-verb. ～が終わる = ～ selesai. 授業が終わります = kelas selesai.',hard:false}
+];
+
+const CHAPTERS = [
+{id:1,code:'BAB 01',title:'Waktu, Hari, Tanggal & Musim',desc:'Kosakata waktu, hari, musim, dan penanggalan Jepang.'},
+{id:2,code:'BAB 02',title:'Angka & Satuan',desc:'Angka dasar, satuan, dan kata tanya jumlah.'},
+{id:3,code:'BAB 03',title:'Keluarga & Kehidupan Sosial',desc:'Anggota keluarga dan hubungan sosial.'},
+{id:4,code:'BAB 04',title:'Makanan & Dapur',desc:'Makanan, minuman, dan istilah dapur.'},
+{id:5,code:'BAB 05',title:'Tubuh & Kesehatan',desc:'Anggota tubuh, kesehatan, dan kondisi fisik.'},
+{id:6,code:'BAB 06',title:'Hewan & Verba Harian',desc:'Hewan dan kata kerja kehidupan sehari-hari.'}
+];
+
+const SRS_INTERVALS = [10, 1440, 4320, 10080, 20160, 43200]; // menit
+const SRS_LABELS = ['10m','1h','3h','7h','14h','30h'];
+
+// ===== STATE =====
+let memStore = {};
+function safeGet(key, fallback) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+  catch(e) { return memStore[key] || fallback; }
+}
+function safeSet(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); }
+  catch(e) { memStore[key] = val; }
+}
+
+let state = {
+  viewedWords: safeGet('kn5_viewed', []),
+  srs: safeGet('kn5_srs', {}),
+  chapterQuizDone: safeGet('kn5_chquiz', {}),
+  chapterBestQuiz: safeGet('kn5_chbest', {}),
+  blitzBest: safeGet('kn5_blitz', {}),
+  totalQuestions: safeGet('kn5_totalq', 0)
+};
+
+// Normalize
+if (!Array.isArray(state.viewedWords)) state.viewedWords = [];
+if (typeof state.srs !== 'object' || state.srs === null) state.srs = {};
+if (typeof state.chapterQuizDone !== 'object' || state.chapterQuizDone === null) state.chapterQuizDone = {};
+if (typeof state.chapterBestQuiz !== 'object' || state.chapterBestQuiz === null) state.chapterBestQuiz = {};
+if (typeof state.blitzBest !== 'object' || state.blitzBest === null) state.blitzBest = {};
+if (typeof state.totalQuestions !== 'number') state.totalQuestions = 0;
+
+function saveState() {
+  safeSet('kn5_viewed', state.viewedWords);
+  safeSet('kn5_srs', state.srs);
+  safeSet('kn5_chquiz', state.chapterQuizDone);
+  safeSet('kn5_chbest', state.chapterBestQuiz);
+  safeSet('kn5_blitz', state.blitzBest);
+  safeSet('kn5_totalq', state.totalQuestions);
+}
+
+// ===== SRS HELPERS =====
+function getSrsStatus(wordId) {
+  const rec = state.srs[wordId];
+  if (!rec) return 'new';
+  if (rec.due <= Date.now()) return 'due';
+  return 'scheduled';
+}
+
+function getSrsBox(wordId) {
+  const rec = state.srs[wordId];
+  return rec ? rec.box : 0;
+}
+
+function getSrsDueTime(wordId) {
+  const rec = state.srs[wordId];
+  if (!rec) return 0;
+  return Math.max(0, rec.due - Date.now());
+}
+
+function formatDue(ms) {
+  if (ms <= 0) return 'sekarang';
+  const mins = Math.ceil(ms / 60000);
+  if (mins < 60) return mins + 'm';
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return hrs + 'j';
+  const days = Math.floor(hrs / 24);
+  return days + 'h';
+}
+
+function srsCorrect(wordId) {
+  if (!state.srs[wordId]) {
+    state.srs[wordId] = { box: 1, due: Date.now() + SRS_INTERVALS[0] * 60000, reps: 1, lapses: 0 };
+  } else {
+    const rec = state.srs[wordId];
+    rec.box = Math.min(6, rec.box + 1);
+    rec.reps += 1;
+    rec.due = Date.now() + SRS_INTERVALS[rec.box - 1] * 60000;
+  }
+}
+
+function srsWrong(wordId) {
+  if (!state.srs[wordId]) {
+    state.srs[wordId] = { box: 1, due: Date.now() + SRS_INTERVALS[0] * 60000, reps: 0, lapses: 1 };
+  } else {
+    const rec = state.srs[wordId];
+    rec.box = 1;
+    rec.lapses += 1;
+    rec.due = Date.now() + SRS_INTERVALS[0] * 60000;
+  }
+}
+
+// ===== SESSION STATE =====
+let currentView = 'home';
+let currentChapter = null;
+let currentTab = 'materi';
+let quizSession = null;
+let srsSession = null;
+let blitzSession = null;
+let blitzInterval = null;
+
+function clearSessions() {
+  quizSession = null;
+  srsSession = null;
+  if (blitzInterval) { clearInterval(blitzInterval); blitzInterval = null; }
+  blitzSession = null;
+}
+
+// ===== HELPERS =====
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getChapterWords(chId) {
+  return VOCAB.filter(w => w.ch === chId);
+}
+
+function getViewedCount(chId) {
+  const words = chId ? getChapterWords(chId) : VOCAB;
+  return words.filter(w => state.viewedWords.includes(w.id)).length;
+}
+
+function getDueCount(chId) {
+  const words = chId ? getChapterWords(chId) : VOCAB;
+  return words.filter(w => getSrsStatus(w.id) === 'due').length;
+}
+
+function getNewCount(chId) {
+  const words = chId ? getChapterWords(chId) : VOCAB;
+  return words.filter(w => getSrsStatus(w.id) === 'new').length;
+}
+
+function getScheduledCount(chId) {
+  const words = chId ? getChapterWords(chId) : VOCAB;
+  return words.filter(w => getSrsStatus(w.id) === 'scheduled').length;
+}
+
+function getMasteredCount() {
+  return VOCAB.filter(w => getSrsBox(w.id) >= 4).length;
+}
+
+// ===== RENDER =====
+const app = document.getElementById('app');
+
+function render() {
+  if (currentView === 'home') renderHome();
+  else if (currentView === 'chapter') renderChapter();
+}
+
+function renderHome() {
+  clearSessions();
+  const viewedCount = getViewedCount();
+  const chaptersDone = CHAPTERS.filter(ch => state.chapterQuizDone[ch.id]).length;
+  const dueCount = getDueCount();
+  const newCount = getNewCount();
+  const schedCount = getScheduledCount();
+  const masteredCount = getMasteredCount();
+  const bestBlitzGlobal = Math.max(0, ...Object.values(state.blitzBest));
+
+  let html = '';
+  // Stats
+  html += '<div class="stats-grid">';
+  html += `<div class="stat-card"><div class="stat-value mono">${viewedCount}/75</div><div class="stat-label">Kosakata Dilihat (${Math.round(viewedCount/75*100)}%)</div></div>`;
+  html += `<div class="stat-card"><div class="stat-value mono">${chaptersDone}/6</div><div class="stat-label">Bab Selesai</div></div>`;
+  html += `<div class="stat-card"><div class="stat-value mono">${state.totalQuestions}</div><div class="stat-label">Total Soal</div></div>`;
+  html += `<div class="stat-card"><div class="stat-value mono">${bestBlitzGlobal}</div><div class="stat-label">Rekor Blitz Terbaik</div></div>`;
+  html += '</div>';
+
+  // SRS Banner
+  html += '<div class="srs-banner">';
+  html += `<h3><span class="srs-pill">${dueCount} Jatuh Tempo</span> Spaced Repetition System</h3>`;
+  html += '<p class="srs-explain">Box 1 (10m) → Box 2 (1h) → Box 3 (3h) → Box 4 (7h) → Box 5 (14h) → Box 6 (30h). Jawab benar naik box, salah kembali Box 1.</p>';
+  html += '<div class="srs-chips">';
+  html += `<span class="srs-chip due">Jatuh tempo: ${dueCount}</span>`;
+  html += `<span class="srs-chip new">Baru: ${newCount}</span>`;
+  html += `<span class="srs-chip scheduled">Terjadwal: ${schedCount}</span>`;
+  html += `<span class="srs-chip mastered">Box 4–6: ${masteredCount}</span>`;
+  html += '</div>';
+  html += `<button type="button" class="btn btn-primary" data-action="start-srs-global">Mulai Review SRS</button>`;
+  html += '</div>';
+
+  // Chapter Grid
+  html += '<div class="ch-grid">';
+  CHAPTERS.forEach(ch => {
+    const words = getChapterWords(ch.id);
+    const viewed = getViewedCount(ch.id);
+    const pct = Math.round(viewed / words.length * 100);
+    const due = getDueCount(ch.id);
+    const hasHard = words.some(w => w.hard);
+    const done = state.chapterQuizDone[ch.id];
+    const bestQ = state.chapterBestQuiz[ch.id] || 0;
+    const bestB = state.blitzBest[ch.id] || 0;
+
+    html += '<div class="ch-card">';
+    html += `<div class="ch-code">${ch.code}</div>`;
+    html += `<div class="ch-title">${ch.title}</div>`;
+    html += `<div class="ch-desc">${ch.desc}</div>`;
+    html += '<div class="ch-badges">';
+    if (done) html += '<span class="badge badge-done">✓ Selesai</span>';
+    if (due > 0) html += `<span class="badge badge-due">${due} Due</span>`;
+    if (hasHard) html += '<span class="badge badge-hard">Kata Sulit</span>';
+    html += `<span class="badge badge-count">${words.length} kata</span>`;
+    html += '</div>';
+    html += `<div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>`;
+    html += `<div class="vocab-counter">${viewed}/${words.length} dilihat</div>`;
+    if (bestB > 0) html += `<div class="ch-blitz">Blitz terbaik: ${bestB} poin</div>`;
+    if (bestQ > 0) html += `<div class="ch-blitz">Kuis terbaik: ${bestQ}%</div>`;
+    html += '<div class="ch-actions">';
+    html += `<button type="button" class="btn btn-secondary btn-sm" data-action="go-chapter" data-ch-id="${ch.id}" data-tab="materi">Belajar</button>`;
+    html += `<button type="button" class="btn btn-secondary btn-sm" data-action="go-chapter" data-ch-id="${ch.id}" data-tab="kuis">Kuis</button>`;
+    html += `<button type="button" class="btn btn-secondary btn-sm" data-action="go-chapter" data-ch-id="${ch.id}" data-tab="blitz">Blitz</button>`;
+    html += '</div>';
+    html += '</div>';
+  });
+  html += '</div>';
+
+  app.innerHTML = html;
+}
+
+function renderChapter() {
+  clearSessions();
+  const ch = CHAPTERS.find(c => c.id === currentChapter);
+  if (!ch) { currentView = 'home'; render(); return; }
+
+  let html = '';
+  html += `<button type="button" class="back-btn" data-action="go-home">← Kembali</button>`;
+  html += `<div class="section-title">${ch.code} — ${ch.title}</div>`;
+  html += `<div class="section-sub">${ch.desc}</div>`;
+
+  // Tabs
+  html += '<div class="tabs">';
+  ['materi','kuis','srs','blitz'].forEach(t => {
+    const label = t === 'materi' ? 'Materi' : t === 'kuis' ? 'Kuis Bab' : t === 'srs' ? 'SRS' : 'Blitz 60s';
+    html += `<button type="button" class="tab${currentTab===t?' active':''}" data-action="switch-tab" data-tab="${t}">${label}</button>`;
+  });
+  html += '</div>';
+
+  html += '<div id="tabContent"></div>';
+  app.innerHTML = html;
+  renderTabContent();
+}
+
+function renderTabContent() {
+  const tc = document.getElementById('tabContent');
+  if (!tc) return;
+  if (currentTab === 'materi') renderMateri(tc);
+  else if (currentTab === 'kuis') renderKuis(tc);
+  else if (currentTab === 'srs') renderSrs(tc);
+  else if (currentTab === 'blitz') renderBlitz(tc);
+}
+
+// MATERI TAB
+let materiFilter = 'all';
+function renderMateri(container) {
+  const words = getChapterWords(currentChapter);
+  const viewed = words.filter(w => state.viewedWords.includes(w.id)).length;
+
+  let filtered = words;
+  if (materiFilter === 'unseen') filtered = words.filter(w => !state.viewedWords.includes(w.id));
+  else if (materiFilter === 'due') filtered = words.filter(w => getSrsStatus(w.id) === 'due');
+  else if (materiFilter === 'hard') filtered = words.filter(w => w.hard);
+
+  let html = '';
+  html += '<div class="vocab-filters">';
+  [['all','Semua'],['unseen','Belum Dilihat'],['due','SRS Jatuh Tempo'],['hard','Kata Sulit']].forEach(([val,label]) => {
+    html += `<button type="button" class="btn btn-sm ${materiFilter===val?'btn-primary':'btn-ghost'}" data-action="materi-filter" data-filter="${val}">${label}</button>`;
+  });
+  html += '</div>';
+  html += `<div class="vocab-counter">${viewed}/${words.length} dilihat <button type="button" class="btn btn-sm btn-green" data-action="mark-all-viewed" style="margin-left:8px">Tandai Dilihat</button></div>`;
+  html += '<div class="vocab-grid">';
+  filtered.forEach(w => {
+    const isViewed = state.viewedWords.includes(w.id);
+    const status = getSrsStatus(w.id);
+    const box = getSrsBox(w.id);
+    html += `<div class="vocab-card${isViewed?' viewed':''}" data-action="toggle-viewed" data-word-id="${w.id}">`;
+    html += `<div class="vocab-kanji jp">${w.kanji}</div>`;
+    html += `<div class="vocab-kana jp">${w.kana}</div>`;
+    html += `<div class="vocab-arti">${w.arti}</div>`;
+    html += `<div class="vocab-note">${w.note}</div>`;
+    html += '<div class="vocab-badges">';
+    if (w.hard) html += '<span class="badge badge-hard">Kata sulit</span>';
+    if (status === 'new') html += '<span class="badge badge-count">Baru</span>';
+    else if (status === 'due') html += `<span class="badge badge-due">Due Box ${box}</span>`;
+    else html += `<span class="badge badge-done">Box ${box} · ${formatDue(getSrsDueTime(w.id))}</span>`;
+    html += '</div>';
+    html += '</div>';
+  });
+  html += '</div>';
+  if (filtered.length === 0) html += '<p style="color:var(--muted);text-align:center;padding:30px">Tidak ada kata yang cocok filter ini.</p>';
+  container.innerHTML = html;
+}
+
+// KUIS TAB
+function renderKuis(container) {
+  if (!quizSession) {
+    // Show start panel
+    let html = '<div class="quiz-container text-center" style="padding:30px 0">';
+    html += '<h3 style="margin-bottom:8px">Kuis Bab</h3>';
+    html += '<p style="color:var(--muted);font-size:0.85rem;margin-bottom:16px">10 soal acak. Lulus ≥70%. Jawaban benar/salah mempengaruhi SRS.</p>';
+    html += '<p style="color:var(--muted);font-size:0.78rem;margin-bottom:16px">Mode: arti (Kanji→Indonesia), kana (Kanji→Hiragana), kanji (Indonesia→Kanji)</p>';
+    if (state.chapterBestQuiz[currentChapter]) {
+      html += `<p class="mono" style="color:var(--green);margin-bottom:12px">Rekor terbaik: ${state.chapterBestQuiz[currentChapter]}%</p>`;
+    }
+    html += '<button type="button" class="btn btn-primary" data-action="start-quiz">Mulai Kuis</button>';
+    html += '</div>';
+    container.innerHTML = html;
+    return;
+  }
+
+  if (quizSession.finished) {
+    renderQuizResult(container);
+    return;
+  }
+
+  renderQuizQuestion(container);
+}
+
+function startQuiz() {
+  const words = getChapterWords(currentChapter);
+  const pool = shuffle(words).slice(0, 10);
+  const questions = pool.map(w => {
+    // Determine mode
+    const hasKanjiDiff = w.kanji !== w.kana;
+    const modes = ['arti', 'kanji'];
+    if (hasKanjiDiff) modes.push('kana');
+    const mode = modes[Math.floor(Math.random() * modes.length)];
+    return buildQuestion(w, mode, words);
+  });
+  quizSession = { questions, current: 0, correct: 0, answered: false };
+  renderTabContent();
+}
+
+function buildQuestion(word, mode, allWords) {
+  const chWords = getChapterWords(word.ch);
+  let options = [];
+  let correctIdx = 0;
+
+  if (mode === 'arti') {
+    // Show kanji, pick meaning
+    const distractors = shuffle(VOCAB.filter(w => w.id !== word.id)).slice(0, 3);
+    options = shuffle([word, ...distractors]);
+    correctIdx = options.indexOf(word);
+    return { word, mode, prompt: word.kanji, promptClass: '', options: options.map(o => o.arti), correctIdx };
+  } else if (mode === 'kana') {
+    // Show kanji, pick hiragana
+    const distractors = shuffle(VOCAB.filter(w => w.id !== word.id && w.kanji !== w.kana)).slice(0, 3);
+    options = shuffle([word, ...distractors]);
+    correctIdx = options.indexOf(word);
+    return { word, mode, prompt: word.kanji, promptClass: '', options: options.map(o => o.kana), correctIdx };
+  } else {
+    // mode === 'kanji': show meaning, pick kanji
+    const distractors = shuffle(VOCAB.filter(w => w.id !== word.id)).slice(0, 3);
+    options = shuffle([word, ...distractors]);
+    correctIdx = options.indexOf(word);
+    return { word, mode, prompt: word.arti, promptClass: 'meaning', options: options.map(o => o.kanji), correctIdx };
+  }
+}
+
+function renderQuizQuestion(container) {
+  const q = quizSession.questions[quizSession.current];
+  if (!q) return;
+  const total = quizSession.questions.length;
+  const num = quizSession.current + 1;
+
+  let html = '<div class="quiz-container">';
+  html += `<div class="quiz-progress">Soal ${num}/${total} · Benar: ${quizSession.correct}</div>`;
+
+  const modeLabel = q.mode === 'arti' ? 'Pilih arti Indonesia' : q.mode === 'kana' ? 'Pilih bacaan Hiragana' : 'Pilih Kanji/kata Jepang';
+  html += `<div class="quiz-question">${modeLabel}</div>`;
+  html += `<div class="quiz-prompt ${q.promptClass}">${q.mode === 'kanji' ? q.prompt : '<span class="jp">' + q.prompt + '</span>'}</div>`;
+
+  html += '<div class="quiz-options">';
+  q.options.forEach((opt, i) => {
+    let cls = 'quiz-opt';
+    if (quizSession.answered) {
+      cls += ' disabled';
+      if (i === q.correctIdx) cls += ' correct';
+      else if (i === quizSession.selectedIdx && i !== q.correctIdx) cls += ' wrong';
+    }
+    const jpClass = (q.mode === 'kana' || q.mode === 'kanji') ? ' jp' : '';
+    html += `<button type="button" class="${cls}" data-action="quiz-answer" data-idx="${i}"><span class="opt-num mono">${i+1}</span><span class="${jpClass}">${opt}</span></button>`;
+  });
+  html += '</div>';
+
+  if (quizSession.answered) {
+    const isCorrect = quizSession.selectedIdx === q.correctIdx;
+    html += `<div class="quiz-feedback ${isCorrect?'correct':'wrong'}">`;
+    if (isCorrect) {
+      html += `✓ Benar! SRS naik ke Box ${Math.min(6, getSrsBox(q.word.id))}.`;
+    } else {
+      const correctAnswer = q.options[q.correctIdx];
+      html += `✗ Salah. Jawaban benar: <strong>${correctAnswer}</strong>. SRS turun ke Box 1.`;
+    }
+    html += '</div>';
+    html += '<div class="quiz-actions">';
+    if (quizSession.current < total - 1) {
+      html += '<button type="button" class="btn btn-primary" data-action="quiz-next">Lanjut (Enter)</button>';
+    } else {
+      html += '<button type="button" class="btn btn-primary" data-action="quiz-finish">Lihat Hasil</button>';
+    }
+    html += '</div>';
+  }
+
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function renderQuizResult(container) {
+  const total = quizSession.questions.length;
+  const correct = quizSession.correct;
+  const pct = Math.round(correct / total * 100);
+  const pass = pct >= 70;
+
+  if (pass) {
+    state.chapterQuizDone[currentChapter] = true;
+  }
+  if (!state.chapterBestQuiz[currentChapter] || pct > state.chapterBestQuiz[currentChapter]) {
+    state.chapterBestQuiz[currentChapter] = pct;
+  }
+  saveState();
+
+  let html = '<div class="quiz-container"><div class="quiz-result">';
+  html += `<h2>${pass ? 'Selamat! Lulus ✓' : 'Belum Lulus ✗'}</h2>`;
+  html += `<div class="score ${pass?'pass':'fail'} mono">${pct}%</div>`;
+  html += `<p>${correct}/${total} benar. ${pass ? 'Bab ditandai selesai.' : 'Perlu ≥70% untuk lulus.'}</p>`;
+  html += '<div class="quiz-actions" style="justify-content:center">';
+  html += '<button type="button" class="btn btn-secondary" data-action="start-quiz">Ulangi Kuis</button>';
+  html += `<button type="button" class="btn btn-secondary" data-action="switch-tab" data-tab="srs">Review SRS</button>`;
+  html += `<button type="button" class="btn btn-secondary" data-action="switch-tab" data-tab="blitz">Blitz 60s</button>`;
+  html += '</div>';
+  html += '</div></div>';
+  container.innerHTML = html;
+}
+
+// SRS TAB
+function renderSrs(container) {
+  if (!srsSession) {
+    const words = getChapterWords(currentChapter);
+    const due = words.filter(w => getSrsStatus(w.id) === 'due');
+    const fresh = words.filter(w => getSrsStatus(w.id) === 'new');
+    const sched = words.filter(w => getSrsStatus(w.id) === 'scheduled');
+
+    let html = '<div class="srs-panel">';
+    html += '<h3 style="margin-bottom:4px">SRS — Bab Ini</h3>';
+    html += '<p style="color:var(--muted);font-size:0.82rem;margin-bottom:16px">Review berdasarkan jadwal spaced repetition.</p>';
+    html += '<div class="srs-summary">';
+    html += `<div class="srs-stat"><div class="srs-stat-val" style="color:var(--accent)">${due.length}</div><div class="srs-stat-label">Jatuh Tempo</div></div>`;
+    html += `<div class="srs-stat"><div class="srs-stat-val" style="color:var(--blue)">${fresh.length}</div><div class="srs-stat-label">Baru</div></div>`;
+    html += `<div class="srs-stat"><div class="srs-stat-val" style="color:var(--amber)">${sched.length}</div><div class="srs-stat-label">Terjadwal</div></div>`;
+    html += '</div>';
+
+    if (due.length > 0 || fresh.length > 0) {
+      html += '<button type="button" class="btn btn-primary mt-12" data-action="start-srs-chapter">Mulai Review</button>';
+    } else {
+      html += '<p style="color:var(--muted);font-size:0.82rem;margin:12px 0">Tidak ada kata jatuh tempo atau baru.</p>';
+      html += '<button type="button" class="btn btn-secondary mt-12" data-action="start-srs-random">Latih Acak SRS</button>';
+    }
+    html += '</div>';
+    container.innerHTML = html;
+    return;
+  }
+
+  if (srsSession.finished) {
+    renderSrsResult(container);
+    return;
+  }
+
+  renderSrsQuestion(container);
+}
+
+function startSrsChapter() {
+  const words = getChapterWords(currentChapter);
+  const due = words.filter(w => getSrsStatus(w.id) === 'due');
+  const fresh = words.filter(w => getSrsStatus(w.id) === 'new');
+  // Priority: due (smallest box first), then new
+  due.sort((a,b) => getSrsBox(a.id) - getSrsBox(b.id));
+  let queue = [...due, ...shuffle(fresh)].slice(0, 15);
+  if (queue.length === 0) queue = shuffle(words).slice(0, 10);
+  srsSession = { queue, retryQueue: [], current: 0, correct: 0, total: 0, answered: false };
+  renderTabContent();
+}
+
+function startSrsRandom() {
+  const words = shuffle(getChapterWords(currentChapter)).slice(0, 15);
+  srsSession = { queue: words, retryQueue: [], current: 0, correct: 0, total: 0, answered: false };
+  renderTabContent();
+}
+
+function startSrsGlobal() {
+  currentView = 'chapter';
+  currentChapter = 0; // global
+  currentTab = 'srs';
+  const due = VOCAB.filter(w => getSrsStatus(w.id) === 'due');
+  const fresh = VOCAB.filter(w => getSrsStatus(w.id) === 'new');
+  due.sort((a,b) => getSrsBox(a.id) - getSrsBox(b.id));
+  let queue = [...due, ...shuffle(fresh)].slice(0, 15);
+  if (queue.length === 0) queue = shuffle(VOCAB).slice(0, 15);
+  srsSession = { queue, retryQueue: [], current: 0, correct: 0, total: 0, answered: false, global: true };
+
+  // Render
+  let html = '';
+  html += `<button type="button" class="back-btn" data-action="go-home">← Kembali</button>`;
+  html += `<div class="section-title">SRS Global — Semua Bab</div>`;
+  html += `<div class="section-sub">Review lintas bab, prioritas jatuh tempo.</div>`;
+  html += '<div id="tabContent"></div>';
+  app.innerHTML = html;
+  renderSrsQuestion(document.getElementById('tabContent'));
+}
+
+function renderSrsQuestion(container) {
+  if (!container) return;
+  const allQueue = [...srsSession.queue, ...srsSession.retryQueue];
+  if (srsSession.current >= allQueue.length) {
+    srsSession.finished = true;
+    renderSrsResult(container);
+    return;
+  }
+
+  const word = allQueue[srsSession.current];
+  if (!word) { srsSession.finished = true; renderSrsResult(container); return; }
+
+  // Build question
+  const hasKanjiDiff = word.kanji !== word.kana;
+  const modes = ['arti', 'kanji'];
+  if (hasKanjiDiff) modes.push('kana');
+  const mode = modes[Math.floor(Math.random() * modes.length)];
+  const q = buildQuestion(word, mode, VOCAB);
+  srsSession.currentQ = q;
+
+  let html = '<div class="quiz-container">';
+  html += `<div class="quiz-progress">SRS ${srsSession.current + 1}/${allQueue.length} · Benar: ${srsSession.correct}</div>`;
+  const modeLabel = q.mode === 'arti' ? 'Pilih arti Indonesia' : q.mode === 'kana' ? 'Pilih bacaan Hiragana' : 'Pilih Kanji/kata Jepang';
+  html += `<div class="quiz-question">${modeLabel}</div>`;
+  html += `<div class="quiz-prompt ${q.promptClass}">${q.mode === 'kanji' ? q.prompt : '<span class="jp">' + q.prompt + '</span>'}</div>`;
+
+  html += '<div class="quiz-options">';
+  q.options.forEach((opt, i) => {
+    let cls = 'quiz-opt';
+    if (srsSession.answered) {
+      cls += ' disabled';
+      if (i === q.correctIdx) cls += ' correct';
+      else if (i === srsSession.selectedIdx && i !== q.correctIdx) cls += ' wrong';
+    }
+    const jpClass = (q.mode === 'kana' || q.mode === 'kanji') ? ' jp' : '';
+    html += `<button type="button" class="${cls}" data-action="srs-answer" data-idx="${i}"><span class="opt-num mono">${i+1}</span><span class="${jpClass}">${opt}</span></button>`;
+  });
+  html += '</div>';
+
+  if (srsSession.answered) {
+    const isCorrect = srsSession.selectedIdx === q.correctIdx;
+    html += `<div class="quiz-feedback ${isCorrect?'correct':'wrong'}">`;
+    if (isCorrect) {
+      html += `✓ Benar! Box naik.`;
+    } else {
+      html += `✗ Salah. Jawaban: <strong>${q.options[q.correctIdx]}</strong>. Kata diulang di akhir sesi.`;
+    }
+    html += '</div>';
+    html += '<div class="quiz-actions">';
+    html += '<button type="button" class="btn btn-primary" data-action="srs-next">Lanjut (Enter)</button>';
+    html += '</div>';
+  }
+
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function renderSrsResult(container) {
+  let html = '<div class="quiz-container"><div class="quiz-result">';
+  html += '<h2>SRS Selesai</h2>';
+  html += `<div class="score pass mono">${srsSession.correct}/${srsSession.total}</div>`;
+  html += `<p>${srsSession.correct} benar dari ${srsSession.total} soal.</p>`;
+  html += '<div class="quiz-actions" style="justify-content:center">';
+  if (srsSession.global) {
+    html += '<button type="button" class="btn btn-primary" data-action="go-home">Kembali ke Beranda</button>';
+  } else {
+    html += '<button type="button" class="btn btn-secondary" data-action="switch-tab" data-tab="materi">Kembali ke Materi</button>';
+    html += '<button type="button" class="btn btn-secondary" data-action="start-srs-chapter">Ulangi Review</button>';
+  }
+  html += '</div>';
+  html += '</div></div>';
+  container.innerHTML = html;
+}
+
+// BLITZ TAB
+function renderBlitz(container) {
+  if (!blitzSession) {
+    let html = '<div class="quiz-container text-center" style="padding:30px 0">';
+    html += '<h3 style="margin-bottom:8px">Blitz 60 Detik</h3>';
+    html += '<p style="color:var(--muted);font-size:0.85rem;margin-bottom:16px">Jawab sebanyak mungkin dalam 60 detik. +10 poin per benar + bonus streak (maks +10).</p>';
+    if (state.blitzBest[currentChapter]) {
+      html += `<p class="mono" style="color:var(--green);margin-bottom:12px">Rekor: ${state.blitzBest[currentChapter]} poin</p>`;
+    }
+    html += '<button type="button" class="btn btn-primary" data-action="start-blitz">Mulai Blitz</button>';
+    html += '</div>';
+    container.innerHTML = html;
+    return;
+  }
+
+  if (blitzSession.finished) {
+    renderBlitzResult(container);
+    return;
+  }
+
+  renderBlitzQuestion(container);
+}
+
+function startBlitz() {
+  const words = getChapterWords(currentChapter);
+  blitzSession = {
+    timeLeft: 60,
+    score: 0,
+    streak: 0,
+    current: 0,
+    answered: false,
+    finished: false,
+    words: words
+  };
+  blitzSession.question = buildBlitzQuestion(words);
+  renderTabContent();
+  blitzInterval = setInterval(blitzTick, 1000);
+}
+
+function buildBlitzQuestion(words) {
+  const w = words[Math.floor(Math.random() * words.length)];
+  const hasKanjiDiff = w.kanji !== w.kana;
+  const modes = ['arti', 'kanji'];
+  if (hasKanjiDiff) modes.push('kana');
+  const mode = modes[Math.floor(Math.random() * modes.length)];
+  return buildQuestion(w, mode, VOCAB);
+}
+
+function blitzTick() {
+  if (!blitzSession || blitzSession.finished) return;
+  blitzSession.timeLeft -= 1;
+  if (blitzSession.timeLeft <= 0) {
+    blitzSession.timeLeft = 0;
+    blitzSession.finished = true;
+    clearInterval(blitzInterval);
+    blitzInterval = null;
+    // Save record
+    const chId = currentChapter;
+    if (!state.blitzBest[chId] || blitzSession.score > state.blitzBest[chId]) {
+      state.blitzBest[chId] = blitzSession.score;
+    }
+    saveState();
+    const tc = document.getElementById('tabContent');
+    if (tc) renderBlitzResult(tc);
+    return;
+  }
+  // Only update timer display, don't re-render whole question
+  updateBlitzTimer();
+}
+
+function updateBlitzTimer() {
+  if (!blitzSession) return;
+  const timerEl = document.querySelector('.blitz-timer');
+  const barEl = document.querySelector('.blitz-bar-fill');
+  const scoreEl = document.querySelector('.blitz-score');
+  const streakEl = document.querySelector('.blitz-streak');
+  if (timerEl) timerEl.textContent = blitzSession.timeLeft + 's';
+  if (barEl) barEl.style.width = ((blitzSession.timeLeft / 60) * 100) + '%';
+  if (scoreEl) scoreEl.textContent = blitzSession.score + ' pts';
+  if (streakEl) {
+    if (blitzSession.streak > 1) {
+      streakEl.textContent = '🔥×' + blitzSession.streak;
+      streakEl.style.display = '';
+    } else {
+      streakEl.style.display = 'none';
+    }
+  }
+}
+
+function renderBlitzQuestion(container) {
+  if (!container || !blitzSession) return;
+  const q = blitzSession.question;
+  if (!q) return;
+  const pct = (blitzSession.timeLeft / 60) * 100;
+
+  let html = '<div class="quiz-container">';
+  html += '<div class="blitz-header">';
+  html += `<div class="blitz-timer mono">${blitzSession.timeLeft}s</div>`;
+  html += `<div><span class="blitz-score mono">${blitzSession.score} pts</span>`;
+  if (blitzSession.streak > 1) html += ` <span class="blitz-streak">🔥×${blitzSession.streak}</span>`;
+  html += '</div>';
+  html += '</div>';
+  html += `<div class="blitz-bar"><div class="blitz-bar-fill" style="width:${pct}%"></div></div>`;
+
+  const modeLabel = q.mode === 'arti' ? 'Arti?' : q.mode === 'kana' ? 'Hiragana?' : 'Kanji?';
+  html += `<div class="quiz-question" style="font-size:0.82rem">${modeLabel}</div>`;
+  html += `<div class="quiz-prompt ${q.promptClass}" style="padding:14px;font-size:1.5rem">${q.mode === 'kanji' ? q.prompt : '<span class="jp">' + q.prompt + '</span>'}</div>`;
+
+  html += '<div class="quiz-options">';
+  q.options.forEach((opt, i) => {
+    let cls = 'quiz-opt';
+    if (blitzSession.answered) {
+      cls += ' disabled';
+      if (i === q.correctIdx) cls += ' correct';
+      else if (i === blitzSession.selectedIdx && i !== q.correctIdx) cls += ' wrong';
+    }
+    const jpClass = (q.mode === 'kana' || q.mode === 'kanji') ? ' jp' : '';
+    html += `<button type="button" class="${cls}" data-action="blitz-answer" data-idx="${i}"><span class="opt-num mono">${i+1}</span><span class="${jpClass}">${opt}</span></button>`;
+  });
+  html += '</div>';
+
+  if (blitzSession.answered) {
+    html += '<div class="quiz-actions">';
+    html += '<button type="button" class="btn btn-primary btn-block" data-action="blitz-next">Lanjut (Enter)</button>';
+    html += '</div>';
+  }
+
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function renderBlitzResult(container) {
+  const score = blitzSession.score;
+  const isRecord = state.blitzBest[currentChapter] === score && score > 0;
+
+  let html = '<div class="quiz-container"><div class="quiz-result">';
+  html += '<h2>Blitz Selesai!</h2>';
+  html += `<div class="score pass mono">${score} pts</div>`;
+  if (isRecord) html += '<p style="color:var(--green);font-weight:600">🏆 Rekor baru!</p>';
+  html += `<p>Streak tertinggi: ${blitzSession.maxStreak || blitzSession.streak}</p>`;
+  html += '<div class="quiz-actions" style="justify-content:center">';
+  html += '<button type="button" class="btn btn-primary" data-action="start-blitz">Ulangi Blitz</button>';
+  html += '<button type="button" class="btn btn-secondary" data-action="switch-tab" data-tab="materi">Kembali ke Materi</button>';
+  html += '</div>';
+  html += '</div></div>';
+  container.innerHTML = html;
+}
+
+// ===== EVENT DELEGATION =====
+document.addEventListener('click', function(e) {
+  const target = e.target.closest('[data-action]');
+  if (!target) return;
+  const action = target.dataset.action;
+
+  switch(action) {
+    case 'go-home':
+      currentView = 'home';
+      currentChapter = null;
+      clearSessions();
+      render();
+      break;
+
+    case 'go-chapter':
+      currentView = 'chapter';
+      currentChapter = parseInt(target.dataset.chId);
+      currentTab = target.dataset.tab || 'materi';
+      clearSessions();
+      render();
+      break;
+
+    case 'switch-tab':
+      currentTab = target.dataset.tab;
+      clearSessions();
+      // Re-render tabs and content
+      const tabs = document.querySelectorAll('.tab');
+      tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === currentTab));
+      const tc = document.getElementById('tabContent');
+      if (tc) renderTabContent();
+      break;
+
+    case 'materi-filter':
+      materiFilter = target.dataset.filter;
+      const tc2 = document.getElementById('tabContent');
+      if (tc2) renderMateri(tc2);
+      break;
+
+    case 'toggle-viewed':
+      const wid = parseInt(target.dataset.wordId);
+      if (state.viewedWords.includes(wid)) {
+        state.viewedWords = state.viewedWords.filter(id => id !== wid);
+      } else {
+        state.viewedWords.push(wid);
+      }
+      saveState();
+      const tc3 = document.getElementById('tabContent');
+      if (tc3) renderMateri(tc3);
+      break;
+
+    case 'mark-all-viewed':
+      const chWords = getChapterWords(currentChapter);
+      chWords.forEach(w => {
+        if (!state.viewedWords.includes(w.id)) state.viewedWords.push(w.id);
+      });
+      saveState();
+      const tc4 = document.getElementById('tabContent');
+      if (tc4) renderMateri(tc4);
+      break;
+
+    case 'start-quiz':
+      startQuiz();
+      break;
+
+    case 'quiz-answer':
+      if (!quizSession || quizSession.answered || !quizSession.questions[quizSession.current]) return;
+      const idx = parseInt(target.dataset.idx);
+      quizSession.selectedIdx = idx;
+      quizSession.answered = true;
+      const q = quizSession.questions[quizSession.current];
+      state.totalQuestions++;
+      if (idx === q.correctIdx) {
+        quizSession.correct++;
+        srsCorrect(q.word.id);
+      } else {
+        srsWrong(q.word.id);
+      }
+      saveState();
+      renderTabContent();
+      break;
+
+    case 'quiz-next':
+      if (!quizSession) return;
+      quizSession.current++;
+      quizSession.answered = false;
+      quizSession.selectedIdx = null;
+      renderTabContent();
+      break;
+
+    case 'quiz-finish':
+      if (!quizSession) return;
+      quizSession.finished = true;
+      renderTabContent();
+      break;
+
+    case 'start-srs-chapter':
+      startSrsChapter();
+      break;
+
+    case 'start-srs-random':
+      startSrsRandom();
+      break;
+
+    case 'start-srs-global':
+      startSrsGlobal();
+      break;
+
+    case 'srs-answer':
+      if (!srsSession || srsSession.answered) return;
+      const sidx = parseInt(target.dataset.idx);
+      const sq = srsSession.currentQ;
+      if (!sq) return;
+      srsSession.selectedIdx = sidx;
+      srsSession.answered = true;
+      srsSession.total++;
+      state.totalQuestions++;
+      if (sidx === sq.correctIdx) {
+        srsSession.correct++;
+        srsCorrect(sq.word.id);
+      } else {
+        srsWrong(sq.word.id);
+        // Push to retry queue
+        srsSession.retryQueue.push(sq.word);
+      }
+      saveState();
+      {
+        const tc5 = document.getElementById('tabContent');
+        if (tc5) renderSrsQuestion(tc5);
+      }
+      break;
+
+    case 'srs-next':
+      if (!srsSession) return;
+      srsSession.current++;
+      srsSession.answered = false;
+      srsSession.selectedIdx = null;
+      {
+        const tc6 = document.getElementById('tabContent');
+        if (tc6) renderSrs(tc6);
+      }
+      break;
+
+    case 'start-blitz':
+      startBlitz();
+      break;
+
+    case 'blitz-answer':
+      if (!blitzSession || blitzSession.answered || blitzSession.finished) return;
+      const bidx = parseInt(target.dataset.idx);
+      const bq = blitzSession.question;
+      if (!bq) return;
+      blitzSession.selectedIdx = bidx;
+      blitzSession.answered = true;
+      state.totalQuestions++;
+      if (bidx === bq.correctIdx) {
+        blitzSession.streak++;
+        const bonus = Math.min(10, blitzSession.streak - 1);
+        blitzSession.score += 10 + bonus;
+        srsCorrect(bq.word.id);
+      } else {
+        blitzSession.streak = 0;
+        srsWrong(bq.word.id);
+      }
+      if (!blitzSession.maxStreak || blitzSession.streak > blitzSession.maxStreak) {
+        blitzSession.maxStreak = blitzSession.streak;
+      }
+      saveState();
+      {
+        const tc7 = document.getElementById('tabContent');
+        if (tc7) renderBlitzQuestion(tc7);
+      }
+      break;
+
+    case 'blitz-next':
+      if (!blitzSession || blitzSession.finished) return;
+      blitzSession.answered = false;
+      blitzSession.selectedIdx = null;
+      blitzSession.question = buildBlitzQuestion(blitzSession.words);
+      {
+        const tc8 = document.getElementById('tabContent');
+        if (tc8) renderBlitzQuestion(tc8);
+      }
+      break;
+
+    case 'reset-show':
+      showResetConfirm();
+      break;
+
+    case 'reset-confirm':
+      doReset();
+      break;
+
+    case 'reset-cancel':
+      hideResetConfirm();
+      break;
+  }
+});
+
+// Reset UI
+function showResetConfirm() {
+  const area = document.getElementById('resetArea');
+  area.innerHTML = '<div class="reset-confirm"><span style="font-size:0.75rem">Yakin reset semua?</span><button type="button" class="btn btn-sm btn-primary" data-action="reset-confirm">Ya, Reset</button><button type="button" class="btn btn-sm btn-ghost" data-action="reset-cancel">Batal</button></div>';
+}
+
+function hideResetConfirm() {
+  const area = document.getElementById('resetArea');
+  area.innerHTML = '<button type="button" class="btn btn-ghost btn-sm" data-action="reset-show">Reset Progres</button>';
+}
+
+function doReset() {
+  state = { viewedWords: [], srs: {}, chapterQuizDone: {}, chapterBestQuiz: {}, blitzBest: {}, totalQuestions: 0 };
+  saveState();
+  hideResetConfirm();
+  currentView = 'home';
+  currentChapter = null;
+  clearSessions();
+  render();
+}
+
+// ===== KEYBOARD SHORTCUTS =====
+document.addEventListener('keydown', function(e) {
+  // Don't trigger if user is typing in an input
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+  if (e.key >= '1' && e.key <= '4') {
+    const idx = parseInt(e.key) - 1;
+    // Find the relevant answer button
+    if (quizSession && !quizSession.answered && !quizSession.finished) {
+      const btn = document.querySelector('[data-action="quiz-answer"][data-idx="' + idx + '"]');
+      if (btn) btn.click();
+    } else if (srsSession && !srsSession.answered && !srsSession.finished) {
+      const btn = document.querySelector('[data-action="srs-answer"][data-idx="' + idx + '"]');
+      if (btn) btn.click();
+    } else if (blitzSession && !blitzSession.answered && !blitzSession.finished) {
+      const btn = document.querySelector('[data-action="blitz-answer"][data-idx="' + idx + '"]');
+      if (btn) btn.click();
+    }
+  }
+
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    // Quiz next/finish
+    if (quizSession && quizSession.answered && !quizSession.finished) {
+      if (quizSession.current < quizSession.questions.length - 1) {
+        const btn = document.querySelector('[data-action="quiz-next"]');
+        if (btn) btn.click();
+      } else {
+        const btn = document.querySelector('[data-action="quiz-finish"]');
+        if (btn) btn.click();
+      }
+    }
+    // SRS next
+    else if (srsSession && srsSession.answered && !srsSession.finished) {
+      const btn = document.querySelector('[data-action="srs-next"]');
+      if (btn) btn.click();
+    }
+    // Blitz next
+    else if (blitzSession && blitzSession.answered && !blitzSession.finished) {
+      const btn = document.querySelector('[data-action="blitz-next"]');
+      if (btn) btn.click();
+    }
+    // Start actions
+    else if (!quizSession && !srsSession && !blitzSession) {
+      if (currentTab === 'kuis') {
+        const btn = document.querySelector('[data-action="start-quiz"]');
+        if (btn) btn.click();
+      } else if (currentTab === 'srs') {
+        const btn = document.querySelector('[data-action="start-srs-chapter"]') || document.querySelector('[data-action="start-srs-random"]');
+        if (btn) btn.click();
+      } else if (currentTab === 'blitz') {
+        const btn = document.querySelector('[data-action="start-blitz"]');
+        if (btn) btn.click();
+      } else if (currentView === 'home') {
+        const btn = document.querySelector('[data-action="start-srs-global"]');
+        if (btn) btn.click();
+      }
+    }
+  }
+});
+
+// ===== INIT =====
+render();
+
+})();
+</script>
+</body>
+</html>
